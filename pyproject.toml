@@ -1,0 +1,96 @@
+[project]
+name = "cmpe-api-proxy"
+version = "0.1.0"
+description = "This project is an API proxy developed with FastAPI and managed with PDM. It acts as an intermediary to facilitate communication between different Terraform systems and cmpe-api. "
+authors = [
+    {name = "HEINIS Joël",email = "joel.heinis@e-i.com"},
+]
+dependencies = [
+  "fastapi>=0.115.5", 
+  "uvicorn>=0.17.6", 
+  "python-dotenv>=1.0.1", 
+  "loguru>=0.7.2", 
+  "pydantic>=2.9.2", 
+  "pydantic-settings>=2.6.1", 
+  "requests>=2.33.0", 
+  "python-multipart>=0.0.20",  
+  #"httpx>=0.28.0",  # NOT USED (YET) duplicated from requests
+]
+requires-python = "==3.12.*"
+readme = "README.md"
+# license = {text = "MIT"}
+
+[dependency-groups]
+test = [
+  "faker>=40.1.0", 
+  #    "hypothesis>=6.87.0",
+  "pytest>=9.0.2",
+  "pytest-asyncio>=1.3.0", 
+  "pytest-cov>=7.0.0",
+  "pytest-mock>=3.15.1", 
+  "pytest-randomly>=3.6",
+  "pytest-xdist>=2.2",
+  "httpx>=0.28.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pdm]
+distribution = false
+version = "0.1.0"
+
+# [tool.mypy]
+# python_version = "3.12"
+# mypy_path = "src"
+
+# [[tool.pdm.source]]
+# name = "private"
+# url = "https://repo.cm-cic.fr/artifactory/api/pypi/all-pypi-dev/simple/"
+# verify_ssl = false
+
+[tool.pdm.dev-dependencies]
+duty     = ["duty>=0.6"]
+format   = ["autoflake>=1.4", "black>=22.3.0", "isort>=5.10.1"]
+typing = [
+    "types-requests>=2.31.0.3", # NOT EVER USED (only for mypy)    => dev-dependencies
+    "mypy>=0.812",
+]
+
+[tool.pdm.scripts]
+# Check Quality Cmd / Script
+check-quality.cmd = "duty check-quality"
+check-quality.help = "Check the code quality"
+# Check Type Cmd / Script
+check-types.cmd = "mypy src"  # Or use pdm run mypy src
+check-types.help = "Check the code typing"
+# Run application
+start.cmd = "python run.py"
+start.help = "Run the application"
+# Run tests
+test.cmd = "pytest"
+test.help = "Run the tests"
+
+# pyproject.toml
+[tool.pytest.ini_options]
+addopts = [
+   "-q",
+   "--junitxml=report/tests/tests-report.xml"
+ ]
+python_files = [
+  "test_*.py",
+  "*_test.py"
+]
+pythonpath = "src"
+testpaths = ["tests"]
+# asyncio_mode = "auto"
+# junit_family     = "xunit2"
+# junit_suite_name = "pilot-backend"
+# norecursedirs = [
+#   ".git",
+#   ".tox",
+#   ".env",
+#   "dist",
+#   "build",
+#   "__pypackages__"
+# ]
